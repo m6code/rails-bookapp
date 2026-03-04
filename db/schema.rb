@@ -10,7 +10,16 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_04_004241) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_04_091147) do
+  create_table "authors", force: :cascade do |t|
+    t.text "bio"
+    t.datetime "created_at", null: false
+    t.string "email"
+    t.string "name"
+    t.datetime "updated_at", null: false
+    t.string "website"
+  end
+
   create_table "books", force: :cascade do |t|
     t.string "author"
     t.datetime "created_at", null: false
@@ -18,4 +27,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_04_004241) do
     t.string "title"
     t.datetime "updated_at", null: false
   end
+
+  create_table "posts", force: :cascade do |t|
+    t.integer "author_id", null: false
+    t.text "content"
+    t.datetime "created_at", null: false
+    t.datetime "published_at"
+    t.string "slug"
+    t.string "status"
+    t.text "summary"
+    t.string "title"
+    t.datetime "updated_at", null: false
+    t.index ["author_id"], name: "index_posts_on_author_id"
+  end
+
+  add_foreign_key "posts", "authors"
 end

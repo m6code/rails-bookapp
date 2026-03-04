@@ -7,7 +7,7 @@ class CreatePosts < ActiveRecord::Migration[8.1]
       t.text :content
       t.datetime :published_at
       t.string :status
-      t.references :author, null: false, foreign_key: true
+      # t.references :author, null: false, foreign_key: true
 
       t.timestamps
     end
